@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Invitación</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Tipografías Premium -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== ESTILOS GENERALES ===== */
+
+body {
+    margin: 0;
+    background: #f5f1ea;
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    color: #4a4a4a;
+    animation: fadeBody 1s ease;
+}
+
+@keyframes fadeBody {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.marco {
+    margin: 20px auto;
+    padding: 25px;
+    max-width: 380px;
+    background: #fff9f3;
+    border-radius: 14px;
+    border: 3px solid rgba(197,168,128,0.45);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    animation: fadeIn 1.2s ease;
+    position: relative;
+}
+
+/* MARCO DORADO SUAVE — ARREGLADO */
+.marco::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border-radius: 20px;
+    border: 2px solid rgba(255, 215, 0, 0.5);
+    filter: blur(1.5px);
+    pointer-events: none; /* ← EVITA QUE BLOQUEE EL FORMULARIO */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 46px;
+    color: #b79a69;
+    margin-bottom: -5px;
+}
+
+h2 {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: #6f5f50;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 17px;
+    margin: 10px 25px;
+    line-height: 1.5;
+}
+
+/* BOTÓN PREMIUM */
+.btn {
+    padding: 12px 25px;
+    background: linear-gradient(180deg, #f7e9c8 0%, #d4af37 80%);
+    color: #5a4610;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    margin-top: 20px;
+    font-family: 'Playfair Display', serif;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(212,175,55,0.6);
+    animation: pulse 2.2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Gloss dorado */
+.btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 120%;
+    height: 100%;
+    background: linear-gradient(120deg, rgba(255,255,255,0.6), rgba(255,255,255,0));
+    transform: skewX(-20deg);
+    animation: gloss 3s infinite;
+}
+
+@keyframes gloss {
+    0% { left: -100%; }
+    50% { left: 100%; }
+    100% { left: 100%; }
+}
+
+/* IMÁGENES */
+img.decor {
+    width: 60%;
+    max-width: 220px;
+    border-radius: 10px;
+    margin: 12px auto;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    animation: fadeIn 1.4s ease;
+}
+
+.latido {
+    width: 150px;
+    animation: latido 2.5s infinite ease-in-out;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+@keyframes latido {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.07); }
+    100% { transform: scale(1); }
+}
+
+input, textarea, select {
+    padding: 10px;
+    width: 85%;
+    border-radius: 8px;
+    border: 1px solid #b2b2b2;
+    margin-bottom: 12px;
+    font-size: 16px;
+    font-family: 'Playfair Display', serif;
+    background: #fcfaf7;
+}
+
+.seccion { display: none; }
+.visible { display: block; }
+
+</style>
+</head>
+
+<body>
+
+<div class="marco">
+
+<!-- ======================= PANTALLA 1 ======================= -->
+<div id="pantalla1" class="seccion visible">
+    <h1>M & J</h1>
+    <h2>Nuestra Boda</h2>
+
+    <p>Con mucho cariño te invitamos a acompañarnos en este día tan especial.</p>
+
+    <img src="imagenuno.png" class="decor">
+
+    <!-- BOTÓN ENTRE LAS DOS IMÁGENES -->
+    <button class="btn" onclick="irFormulario()">Confirmar asistencia</button>
+
+    <img src="imagendos.png" class="decor">
+
+    <p style="font-style: italic; margin-top: 18px;">
+        Evento solo para personas adultas (mayores de 13 años).
+    </p>
+</div>
+
+
+<!-- ======================= FORMULARIO ======================= -->
+<div id="pantallaFormulario" class="seccion">
+
+    <h2>Confirma tu asistencia</h2>
+
+    <!-- FORMULARIO CONECTADO A GOOGLE FORMS -->
+    <form id="rsvpForm"
+          action="https://docs.google.com/forms/d/e/1FAIpQLScxPUib-fbDVGUzdnyjrSVGoh2hhwDa5qv0R2r7KEnTZntA_A/formResponse"
+          method="POST"
+          target="hidden_iframe">
+
+        <p>Nombre completo</p>
+        <input type="text" name="entry.1336366622" required>
+
+        <p>¿Asistirás?</p>
+        <select id="asistencia" name="entry.1495728565" required>
+            <option value="si">Sí asistiré ✨</option>
+            <option value="no">No podré asistir 😢</option>
+        </select>
+
+        <p>Número de acompañantes</p>
+        <input type="number" name="entry.1900636623" min="0" max="10" required>
+
+        <p>Teléfono</p>
+        <input type="text" name="entry.506325177" required>
+
+        <p>Mensaje para los novios</p>
+        <textarea name="entry.1983141485" rows="4"></textarea>
+
+        <button class="btn" type="submit">Enviar</button>
+    </form>
+
+    <!-- iframe oculto que evita redirección fea -->
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+
+</div>
+
+
+<!-- ======================= SI ASISTE ======================= -->
+<div id="pantallaAsiste" class="seccion">
+    <h1>¡Gracias! 💖</h1>
+    <p>Aquí tienes la ubicación del evento:</p>
+
+    <a href="https://maps.app.goo.gl/UTHzg4vG6ApeBGRu5" target="_blank">
+        <img src="imagenmaps.png" class="latido">
+    </a>
+
+    <p style="font-style: italic;">Da clic para abrir la ubicación en Google Maps.</p>
+</div>
+
+
+<!-- ======================= SI NO ASISTE ======================= -->
+<div id="pantallaNoAsiste" class="seccion">
+    <h1>💛 Gracias</h1>
+    <p>Agradecemos mucho que nos avisaras.</p>
+    <p>Te enviamos un abrazo con mucho cariño 🤍</p>
+</div>
+
+</div>
+
+<script>
+
+function irFormulario() {
+    document.getElementById("pantalla1").classList.remove("visible");
+    document.getElementById("pantallaFormulario").classList.add("visible");
+}
+
+document.getElementById("rsvpForm").addEventListener("submit", function(e) {
+
+    // Espera a que Google Forms reciba los datos
+    setTimeout(function() {
+
+        document.getElementById("pantallaFormulario").classList.remove("visible");
+
+        const opcion = document.getElementById("asistencia").value;
+
+        if (opcion === "si") {
+            document.getElementById("pantallaAsiste").classList.add("visible");
+        } else {
+            document.getElementById("pantallaNoAsiste").classList.add("visible");
+        }
+
+    }, 300);
+});
+
+</script>
+
+</body>
+</html>
